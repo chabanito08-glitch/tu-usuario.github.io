@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mugsy Triste</title>
+    <link rel="icon" href="https://i.pinimg.com/736x/ec/73/4a/ec734a7e5104e016ffbd7177cb749ee3.jpg">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f2 100%);
+    }
+
+    .navbar {
+        background-color: #007acc;
+        padding: 15px 0;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+    .navbar a:hover {
+        color: #ffd700;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 100px auto 20px;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #5499c7;
+        font-size: 3em;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        text-align: left;
+        padding-left: 20px;
+    }
+
+    /* Grid estilo Pinterest */
+    .pinterest-grid {
+        column-count: 3;
+        column-gap: 20px;
+    }
+
+    /* Tarjetas de imagen */
+    .card {
+        background-color: white;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        break-inside: avoid;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(84, 153, 199, 0.4);
+    }
+
+    .card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: grayscale(30%);
+        transition: filter 0.3s;
+    }
+
+    .card img:hover {
+        filter: grayscale(0%);
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .card-content h3 {
+        margin: 0 0 8px 0;
+        color: #5499c7;
+        font-size: 1.1em;
+    }
+
+    .card-content p {
+        margin: 0;
+        color: #666;
+        font-size: 0.9em;
+        line-height: 1.4;
+    }
+
+    /* Botón flotante */
+    .floating-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: #007acc;
+        box-shadow: 0 4px 15px rgba(0, 122, 204, 0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 999;
+        border: 3px solid white;
+    }
+
+    .floating-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 122, 204, 0.6);
+    }
+
+    .floating-button img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* Responsive - Tablets */
+    @media (max-width: 1024px) {
+        .pinterest-grid {
+            column-count: 2;
+        }
+    }
+
+    /* Responsive - Móviles */
+    @media (max-width: 768px) {
+        .pinterest-grid {
+            column-count: 1;
+        }
+
+        .navbar ul {
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 2em;
+            padding-left: 0;
+            text-align: center;
+        }
+
+        .container {
+            margin: 80px 10px 20px;
+            padding: 10px;
+        }
+
+        .floating-button {
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .floating-button img {
+            width: 40px;
+            height: 40px;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="mugsy_feliz.html">mugsy feliz</a></li>
+            <li><a href="mugsy_triste.html">mugsy triste</a></li>
+            <li><a href="mugsy_xd.html">mugsy xd</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1> Mugsy Triste</h1>
+
+        <div class="pinterest-grid">
+            <!-- Tarjeta 1 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/02/2b/8e/022b8e52032d559b265c3f6a5ccbb5c1.jpg" alt="Mugsy triste 1">
+                <div class="card-content">
+                    <h3>Mugsy Melancólico</h3>
+                    <p>Un día gris para Mugsy...</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/43/e9/b3/43e9b32388d53ff8d3c8cef8f79423e2.jpg" alt="Mugsy triste 2">
+                <div class="card-content">
+                    <h3>Mugsy Pensativo</h3>
+                    <p>Reflexionando en soledad.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/d0/09/4a/d0094a5c3d88654b90898b65cbfba054.jpg" alt="Mugsy triste 3">
+                <div class="card-content">
+                    <h3>Mugsy Nostálgico</h3>
+                    <p>Recordando tiempos mejores.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/20/3e/74/203e7463284333063aa2eab9e05dce18.jpg" alt="Mugsy triste 4">
+                <div class="card-content">
+                    <h3>Mugsy Solitario</h3>
+                    <p>Buscando compañía.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 5 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/f9/b9/25/f9b9258b52d1e9aa226a4f00b1ff1d68.jpg   " alt="Mugsy triste 5">
+                <div class="card-content">
+                    <h3>Mugsy Cabizbajo</h3>
+                    <p>Con la mirada perdida.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 6 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/05/1a/48/051a48a90da965f4d3c2f034312cc747.jpg" alt="Mugsy triste 6">
+                <div class="card-content">
+                    <h3>Mugsy Apesadumbrado</h3>
+                    <p>Necesita un abrazo.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 7 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/fc/cb/c9/fccbc9b99ac190eab53f87a54e4e29fb.jpg" alt="Mugsy triste 7">
+                <div class="card-content">
+                    <h3>Mugsy Desanimado</h3>
+                    <p>Esperando días mejores.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 8 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/fc/cb/c9/fccbc9b99ac190eab53f87a54e4e29fb.jpg" alt="Mugsy triste 8">
+                <div class="card-content">
+                    <h3>Mugsy Afligido</h3>
+                    <p>Pasando por un momento difícil.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 9 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/fc/cb/c9/fccbc9b99ac190eab53f87a54e4e29fb.jpg" alt="Mugsy triste 9">
+                <div class="card-content">
+                    <h3>Mugsy Contemplativo</h3>
+                    <p>Mirando la lluvia caer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón flotante -->
+    <a href="https://www.instagram.com/diego_chvzm/" target="_blank" class="floating-button">
+        <img src="https://i.pinimg.com/736x/e2/1e/29/e21e29e45964390468b9643697d95f82.jpg" alt="Instagram">
+    </a>
+</body>
+</html>

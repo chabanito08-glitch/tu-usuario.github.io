@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mugsy XD</title>
+    <link rel="icon" href="https://i.pinimg.com/736x/ba/88/ac/ba88ac6779eefc6382b2558b0420ca59.jpg">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .navbar {
+        background-color: #007acc;
+        padding: 15px 0;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+    .navbar a:hover {
+        color: #ffd700;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 100px auto 20px;
+        padding: 20px;
+    }
+
+    h1 {
+        color: white;
+        font-size: 3.5em;
+        text-align: left;
+        margin-left: 20px;
+        margin-bottom: 30px;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+       
+    }
+
+   
+    /* Grid estilo Pinterest */
+    .pinterest-grid {
+        column-count: 3;
+        column-gap: 20px;
+    }
+
+    /* Tarjetas de imagen */
+    .card {
+        background-color: white;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        break-inside: avoid;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .card:hover {
+        transform: translateY(-10px) rotate(2deg);
+        box-shadow: 0 8px 30px rgba(118, 75, 162, 0.5);
+    }
+
+    .card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: all 0.3s;
+    }
+
+    .card:hover img {
+        transform: scale(1.1);
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .card-content h3 {
+        margin: 0 0 8px 0;
+        color: #764ba2;
+        font-size: 1.1em;
+    }
+
+    .card-content p {
+        margin: 0;
+        color: #666;
+        font-size: 0.9em;
+        line-height: 1.4;
+    }
+
+    /* Botón flotante */
+    .floating-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: #764ba2;
+        box-shadow: 0 4px 15px rgba(118, 75, 162, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 999;
+        border: 3px solid white;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .floating-button:hover {
+        transform: scale(1.2) rotate(15deg);
+        box-shadow: 0 6px 25px rgba(118, 75, 162, 0.8);
+    }
+
+    .floating-button img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* para telefonos  */
+    @media (max-width: 1024px) {
+        .pinterest-grid {
+            column-count: 2;
+        }
+    }
+
+    /* lo mismo */
+    @media (max-width: 768px) {
+        .pinterest-grid {
+            column-count: 1;
+        }
+
+        .navbar ul {
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            padding-left: 0;
+            text-align: left;
+            margin-left: 20px;
+        }
+
+        .container {
+            margin: 80px 10px 20px;
+            padding: 10px;
+        }
+
+        .floating-button {
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .floating-button img {
+            width: 40px;
+            height: 40px;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="mugsy_feliz.html">mugsy feliz</a></li>
+            <li><a href="mugsy_triste.html">mugsy triste</a></li>
+            <li><a href="mugsy_xd.html">mugsy xd</a></li>
+        </ul>
+    </nav>
+
+   
+    <div class="container">
+        <h1> Mugsy XD </h1>
+
+        <div class="pinterest-grid">
+            <!-- Tarjeta 1 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/44/83/9d/44839db3537a7c98660c03467d6146e6.jpg" alt="Mugsy XD 1">
+                <div class="card-content">
+                    <h3>Mugsy Super Loco</h3>
+                    <p>¡No puede parar de reír!</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/7c/12/c7/7c12c740783ee818d1bdcbecd5efc89f.jpg" alt="Mugsy XD 2">
+                <div class="card-content">
+                    <h3>Mugsy Payaso</h3>
+                    <p>Haciendo travesuras por todos lados.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/e6/c8/70/e6c8702f17864fdc3716d3769469d750.jpg" alt="Mugsy XD 3">
+                <div class="card-content">
+                    <h3>Mugsy Hiperactivo</h3>
+                    <p>¡Energía al 1000%!</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/37/f5/97/37f5977f36c4a17263b5640a6a233a8d.jpg" alt="Mugsy XD 4">
+                <div class="card-content">
+                    <h3>Mugsy Bromista</h3>
+                    <p>Siempre con una broma preparada.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 5 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/42/24/9a/42249accde3cd3538cfa7ac67f7a799d.jpg" alt="Mugsy XD 5">
+                <div class="card-content">
+                    <h3>Mugsy Alocado</h3>
+                    <p>¡La diversión nunca termina!</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 6 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/81/45/c9/8145c96af75d99278711b8f1fa02d121.jpg" alt="Mugsy XD 6">
+                <div class="card-content">
+                    <h3>Mugsy Chistoso</h3>
+                    <p>Riéndose sin parar.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 7 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/1a/11/a5/1a11a538f3d21196f868756b73f22ade.jpg" alt="Mugsy XD 7">
+                <div class="card-content">
+                    <h3>Mugsy Eufórico</h3>
+                    <p>¡Saltando de felicidad!</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 8 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/b5/2c/5e/b52c5eeab11cde986dd251e33b2a6bc2.jpg" alt="Mugsy XD 8">
+                <div class="card-content">
+                    <h3>Mugsy Party</h3>
+                    <p>¡Fiesta todo el día!</p>
+                </div>
+            </div>
+            <!-- Tarjeta 9 -->
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/0e/c8/46/0ec8467faf7ed66d3b93b0c35c6c9e81.jpg" alt="Mugsy XD 9">
+                <div class="card-content">
+                    <h3>Mugsy Divertido</h3>
+                    <p>Siempre encuentra la manera de hacer reír a todos.</p>
+                </div>
+            
+        </div>
+    </div>
+
+    <!-- Botón flotante -->
+    <a href="https://www.instagram.com/diego_chvzm/" target="_blank" class="floating-button">
+        <img src="https://i.pinimg.com/736x/e2/1e/29/e21e29e45964390468b9643697d95f82.jpg" alt="Instagram">
+    </a>
+</body>
+</html>

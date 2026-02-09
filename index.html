@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase de Grecia</title>
+    <link rel="icon" href="https://i.pinimg.com/736x/00/b2/11/00b211f060112a28fc20a98d61a05690.jpg">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #ffffff;
+    }
+
+    /* Barra de navegación */
+    .navbar {
+        background-color: #007acc;
+        padding: 15px 0;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+    .navbar a:hover {
+        color: #ffd700;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 100px auto 0;
+        padding: 0 20px;
+    }
+
+    .content-wrapper {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .imagenes {
+        flex-shrink: 0;
+    }
+
+    .imagenes img {
+        width: 300px;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid #007acc;
+        box-shadow: 0 0 10px #007acc;
+        animation: slideInLeft 1s ease-out;
+    }
+
+    @keyframes slideInLeft {
+    0% {
+        transform: translateX(-100vw);
+        opacity: 0;
+    }
+    60% {
+        transform: translateX(20px);
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+    .text-content {
+        flex: 1;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 0;
+        color: #007acc;
+    }
+
+    p {
+        text-align: justify;
+        line-height: 1.6;
+    }
+
+    .highlight {
+        background-color: #f0f8ff;
+        padding: 10px;
+        border-left: 4px solid #007acc;
+        margin: 15px 0;
+    }
+
+    /* Botón flotante Instagram */
+    .floating-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: #007acc;
+        box-shadow: 0 4px 15px rgba(0, 122, 204, 0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 999;
+        border: 3px solid white;
+    }
+
+    .floating-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 122, 204, 0.6);
+    }
+
+    .floating-button img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* Contenedor de controles de música */
+    .music-controls {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 999;
+    }
+
+    /* Botón de música */
+    .music-button {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: #007acc;
+        border: 3px solid white;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 122, 204, 0.4);
+        transition: all 0.3s ease;
+    }
+
+    .music-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 122, 204, 0.6);
+    }
+
+    /* Control de volumen */
+    .volume-slider {
+        width: 120px;
+        height: 8px;
+        background: linear-gradient(to right, #007acc, #00a8ff);
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        -webkit-appearance: none;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        background: white;
+        border: 3px solid #007acc;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .volume-slider::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        background: white;
+        border: 3px solid #007acc;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 768px) {
+        .content-wrapper {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .navbar ul {
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .floating-button {
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .floating-button img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .music-controls {
+            bottom: 20px;
+            left: 20px;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .music-button {
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+        }
+
+        .volume-slider {
+            width: 100px;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="mugsy_feliz.html">mugsy feliz</a></li>
+            <li><a href="mugsy_triste.html">mugsy triste</a></li>
+            <li><a href="mugsy_xd.html">mugsy xd</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="imagenes">
+                <img src="https://i.pinimg.com/736x/fc/cb/c9/fccbc9b99ac190eab53f87a54e4e29fb.jpg" alt="mugsy">
+            </div>
+
+            <div class="text-content">
+                <h1>Bienvenido a mi página web</h1>
+                <p>
+                    Esta es una página de ejemplo creada para demostrar cómo estructurar un documento HTML con estilos CSS integrados. 
+                    Además, funciona como una galería para mostrar imágenes de Mugsy, el perrito de facebook.
+                </p>
+
+                <div class="highlight">
+                    <p>
+                        Para quien no conozca al perrito Mugsy, es un diseño de un perro de Facebook Messenger creado en el año 2013
+                        y lo crearon como parte de un paquete de stickers. Su diseño es un perro bulldog el cual tiene una personalidad 
+                        perezosa y chistosa.
+                    </p>
+                </div>
+
+                <p>
+                   Espero que disfruten de esta página ya que es una tarea y para dar a conocer un poco más de este perrito tan famoso en Facebook,
+                    y si quieren conocer más sobre Mugsy pueden buscarlo en Google o en Facebook o en Pinterest.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- musica fondo -->
+    <audio id="background-music" loop>
+        <source src="PARANORMAL (instrumental).mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <!-- Controles de musica -->
+    <div class="music-controls">
+        <button id="music-toggle" class="music-button">🔇</button>
+        <input type="range" id="volume-control" class="volume-slider" min="0" max="100" value="50">
+    </div>
+
+    <!-- Botón de insta -->
+    <a href="https://www.instagram.com/diego_chvzm/" target="_blank" class="floating-button">
+        <img src="https://i.pinimg.com/736x/e2/1e/29/e21e29e45964390468b9643697d95f82.jpg" alt="Instagram">
+    </a>
+
+    <script>
+        const music = document.getElementById('background-music');
+        const toggleBtn = document.getElementById('music-toggle');
+        const volumeControl = document.getElementById('volume-control');
+        let isPlaying = false;
+
+        // pausa y play 
+        toggleBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                music.pause();
+                toggleBtn.textContent = '🔇';
+            } else {
+                music.play();
+                toggleBtn.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        //  volumen
+        volumeControl.addEventListener('input', function() {
+            music.volume = this.value / 100; 
+        });
+        music.volume = 0.3;
+    </script>
+
+</body>
+</html>
